@@ -41,7 +41,7 @@ section h2{font-size:30px;margin-bottom:6px;text-shadow:0 0 14px rgba(255,59,78,
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px;text-align:left}
 .card{background:rgba(42,5,8,.85);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;overflow:hidden;transition:box-shadow .2s,border-color .2s}
 .card:hover{box-shadow:var(--glow);border-color:var(--rose)}
-.thumb{height:96px;display:grid;place-items:center;border-bottom:1px solid var(--line);background:radial-gradient(circle,#4a0a12,#200508)}.thumb svg{width:64px;height:64px;image-rendering:pixelated;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+.thumb{height:96px;display:grid;place-items:center;border-bottom:1px solid var(--line);background:radial-gradient(circle,#4a0a12,#200508)}.tw{position:relative;display:inline-block;line-height:0}.tw img,.thumb img{width:64px;height:64px;image-rendering:pixelated;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}.bd{position:absolute;right:-4px;bottom:-2px;font:700 18px Comfortaa,sans-serif;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 0 3px #000;line-height:1}.thumb svg{width:64px;height:64px;image-rendering:pixelated;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
 .in{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
 .in h3{font-size:16px}
 .in p{margin:0;color:var(--muted);font-size:13px;flex:1}
@@ -172,7 +172,14 @@ if(/Зелье/.test(n))return G(["","......knnk......","......kwwk......","....
 if(/Бутылка/.test(n))return G(["","......knnk......","......kwwk......","......kwwk......",".....kwwwwk.....","...kwwwwwwwwk...","..kwwoooooowwk..","..kwoooooooowk..","..kwoooooooowk..","..kwoooooooowk..","..kwoooooooowk..","...kwoooooowk...","....kkkkkkkk...."],{w:"#b8d4cf",o:"#1f6f6a"});
 if(/Фейерверк/.test(n)){a=[];for(i=0;i<256;i++)a.push(null);for(i=0;i<9;i++){a[(13-i)*16+3+i]="#8a5a2b";a[(12-i)*16+3+i]="#6a4018"}P_(a,[[12,3],[13,2],[12,2],[13,3],[11,4],[12,4],[11,3],[13,1]],"#d41f3a");P_(a,[[2,14],[3,14],[2,13],[1,15]],"#f6d34a");return a}
 return B("#7a4a21","#9a6a3f","#4e2e12",29)}
-function icon(x){var a=ico(x.n),s='<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">';
+function tex(n){
+if(/^(Починка|Прочность|Эфф|Разящ|Защита|Добыча|Плотн|Невесом|Острот|Заговор|Удача|Скорость|Подвод)/.test(n))return"enchanted_book";
+if(/шлем/.test(n))return"diamond_helmet";if(/нагрудник/.test(n))return"diamond_chestplate";if(/поножи/.test(n))return"diamond_leggings";if(/ботинки/.test(n))return"diamond_boots";
+if(/Эндер/.test(n))return"ender_pearl";if(/Тотем/.test(n))return"totem_of_undying";if(/Тростник/.test(n))return"sugar_cane";if(/слиток/.test(n))return"iron_ingot";
+if(/^Кожа/.test(n))return"leather";if(/Спектр/.test(n))return"spectral_arrow";if(/Золотая морковь/.test(n))return"golden_carrot";if(/свинина/.test(n))return"cooked_porkchop";
+if(/Зелье/.test(n))return"potion_fire_resistance";if(/Бутылка/.test(n))return"ominous_bottle";if(/Фейерверк/.test(n))return"firework_rocket";
+if(/Чернит/.test(n))return"ink_sac";if(/Серный/.test(n))return"sulfur_cube_bucket";return null}
+function icon(x){var t=tex(x.n);if(t){var m=x.n.match(/(\d) ур/);return '<span class="tw"><img src="textures/'+t+'.png" alt="" width="64" height="64">'+(m?'<b class="bd">'+m[1]+'</b>':'')+'</span>'}var a=ico(x.n),s='<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">';
 for(var y=0;y<16;y++){var x0=0;while(x0<16){var c=a[y*16+x0];if(!c){x0++;continue}var x1=x0;while(x1+1<16&&a[y*16+x1+1]==c)x1++;s+='<rect x="'+x0+'" y="'+y+'" width="'+(x1-x0+1)+'" height="1" fill="'+c+'"/>';x0=x1+1}}
 var m=x.n.match(/(\d) ур/);if(m)s+='<text x="15.6" y="15.6" text-anchor="end" font-size="6.5" font-weight="700" fill="#fff" stroke="#000" stroke-width=".7" paint-order="stroke">'+m[1]+'</text>';return s+'</svg>'}
 function grid(){$("grid").innerHTML=P.filter(function(x){return cur=="Все"||x.c==cur}).map(function(x){
