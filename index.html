@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Красная роза — магазин в Minecraft</title>
+<meta name="description" content="Сайт внутриигрового магазина «Красная роза» на Minecraft-сервере. Каталог товаров с ценами в алмазах и изумрудах, координаты магазина и составление заказа, который можно скопировать и отправить в игровой чат. Стиль пиксельный, красная роза на тёмном фоне.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap">
+<style>
+:root{--bg:#1c0306;--surface:#2a0508;--surface2:#350a0f;--ink:#ffe9e6;--muted:#d9a9a6;--line:#7d0f1c;--rose:#ff3b4e;--leaf:#4fbf6a;--gold:#d9a21b;--glow:0 0 18px rgba(255,59,78,.35);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#1c0306}
+*{box-sizing:border-box}html{scroll-padding-top:16px}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#3a060c 0,var(--bg) 60%) fixed;color:var(--ink);font:16px/1.6 Comfortaa,system-ui,sans-serif;text-align:center}
+h1,h2,h3,.px{font-family:Comfortaa,system-ui,sans-serif;font-weight:700;margin:0;line-height:1.2}
+a{color:inherit}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main,header,footer{position:relative;z-index:1}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{padding:36px 0 8px}
+header h1{font-size:clamp(30px,6.5vw,60px);letter-spacing:.08em;text-transform:uppercase;text-shadow:0 0 22px rgba(255,59,78,.7)}
+.nav{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.nav a{border:1px solid var(--line);color:var(--rose);background:rgba(60,5,10,.6);padding:10px 24px;border-radius:999px;text-decoration:none;transition:box-shadow .2s,color .2s}
+.nav a:hover,.nav a.on{color:#fff;box-shadow:var(--glow);border-color:var(--rose)}
+.btn{background:rgba(255,59,78,.16);color:var(--ink);border:1px solid var(--rose);padding:10px 22px;border-radius:999px;font-weight:700;box-shadow:var(--glow);transition:background .15s}
+.btn:hover{background:rgba(255,59,78,.32)}
+.btn.alt{background:rgba(60,5,10,.6);border-color:var(--line);box-shadow:none;font-weight:400}
+.logo{width:min(230px,60vw);margin:32px auto 0;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--glow)}
+.logo svg{width:100%;display:block}
+.card0,.panel{background:rgba(42,5,8,.85);border:1px solid var(--line);border-radius:18px;box-shadow:var(--glow);padding:24px;max-width:760px;margin:32px auto 0}
+.panel h2{font-size:26px;margin-bottom:10px;text-shadow:0 0 14px rgba(255,59,78,.5)}
+.panel p{margin:0 0 16px;color:var(--muted)}
+.coords{display:inline-flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center;font-size:17px}
+section{padding:56px 0 8px}
+section h2{font-size:30px;margin-bottom:6px;text-shadow:0 0 14px rgba(255,59,78,.5)}
+.sub{color:var(--muted);margin:0 0 24px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;justify-content:center}
+.tab{background:rgba(60,5,10,.6);color:var(--rose);border:1px solid var(--line);padding:7px 18px;border-radius:999px}
+.tab[aria-pressed="true"]{color:#fff;border-color:var(--rose);box-shadow:var(--glow)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px;text-align:left}
+.card{background:rgba(42,5,8,.85);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;overflow:hidden;transition:box-shadow .2s,border-color .2s}
+.card:hover{box-shadow:var(--glow);border-color:var(--rose)}
+.thumb{height:96px;display:grid;place-items:center;border-bottom:1px solid var(--line);background:radial-gradient(circle,#4a0a12,#200508)}.thumb svg{width:64px;height:64px;image-rendering:pixelated;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+.in{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.in h3{font-size:16px}
+.in p{margin:0;color:var(--muted);font-size:13px;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.price{font-weight:700;font-size:18px;color:var(--gold)}
+.in .btn{padding:6px 12px;font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:s;padding:0;list-style:none;max-width:900px;margin:0 auto}
+.steps li{counter-increment:s;background:rgba(42,5,8,.85);border:1px solid var(--line);border-radius:18px;padding:18px}
+.steps li::before{content:counter(s);font-size:28px;font-weight:700;color:var(--rose);display:block;text-shadow:0 0 12px rgba(255,59,78,.6)}
+.steps b{display:block;margin-bottom:4px}
+footer{margin-top:56px;padding:24px 0 96px;color:var(--muted);font-size:13px}
+#cartfab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;background:var(--surface2)}
+#cartfab b{background:var(--gold);color:#2a0508;border-radius:999px;padding:0 8px;margin-left:8px;font-size:13px}
+#drawer{position:fixed;inset:0 0 0 auto;width:min(380px,100%);background:var(--surface);border-left:1px solid var(--rose);box-shadow:var(--glow);z-index:40;transform:translateX(105%);transition:transform .2s;display:flex;flex-direction:column;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));text-align:left}
+#drawer.open{transform:none}
+#shade{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:30;display:none}#shade.open{display:block}
+#items{flex:1;overflow:auto;margin:12px 0}
+.it{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.it span:first-child{flex:1}
+.q{border:1px solid var(--line);background:var(--bg);color:var(--ink);width:28px;height:28px;border-radius:50%}
+input{width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;margin:6px 0 12px}
+.msg{padding:10px;border:1px solid var(--leaf);border-radius:12px;margin-top:10px;display:none;white-space:pre-wrap;font-size:13px}
+#admin{margin-top:32px;text-align:left}#admin[hidden],#dlink[hidden],#cpo[hidden]{display:none}
+.al{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<header><div class="wrap">
+<h1>Красная роза</h1>
+<nav class="nav" aria-label="Разделы"><a class="on" href="#top">Главная</a><a href="#shop">Товары</a><a href="#how">Как купить</a><a href="#support">Поддержка</a></nav>
+</div></header>
+<main id="top">
+<div class="wrap">
+<div class="logo"><svg viewBox="0 0 120 140" role="img" aria-label="Герб: роза в пламени">
+<path d="M60 4 112 22v50c0 31-24 52-52 64C32 124 8 103 8 72V22Z" fill="#d9a21b"/>
+<path d="M60 12 104 28v44c0 27-21 45-44 55C37 117 16 99 16 72V28Z" fill="#6b0f1f" stroke="#000" stroke-width="3"/>
+<path d="M60 32c8 14 2 18 12 26-2-8 6-10 6-20 12 12 16 34 4 48-6 6-14 8-22 8s-16-2-22-8C26 74 30 54 40 44c0 8 4 10 8 12-4-10 4-14 12-24Z" fill="#e0a800"/>
+<path d="M60 40c6 10 2 14 10 20-1-6 4-8 5-14 8 8 10 24 2 34-4 5-10 6-17 6s-13-1-17-6c-8-10-6-26 2-34 0 6 4 8 6 10-2-8 3-12 9-16Z" fill="#c4410c"/>
+<circle cx="60" cy="62" r="16" fill="#8a0c24"/><circle cx="60" cy="62" r="10" fill="#b3122b"/><circle cx="60" cy="62" r="5" fill="#6b0f1f"/>
+<path d="M60 76c-6 8 6 14 0 24" stroke="#d9a21b" stroke-width="3" fill="none"/>
+<ellipse cx="46" cy="88" rx="9" ry="5" transform="rotate(-25 46 88)" fill="#1f8a45"/><ellipse cx="74" cy="92" rx="9" ry="5" transform="rotate(25 74 92)" fill="#1f8a45"/>
+</svg></div>
+<div class="panel">
+<h2>Добро пожаловать в «Красную розу»</h2>
+<p>Ресурсы, зачарованные книги и топовая броня за ар. Собирай заказ на сайте, а продавец выдаст товар в игре.</p>
+<div class="coords"><span id="co">X: 120 &nbsp; Y: 64 &nbsp; Z: -240</span><button class="btn alt" id="copy">Скопировать</button></div>
+</div></div>
+<section id="shop"><div class="wrap">
+<h2>Товары</h2><p class="sub">Цены указаны в ар. Выбери товары и собери заказ.</p>
+<div class="tabs" id="tabs"></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section id="how"><div class="wrap">
+<h2>Как купить</h2><p class="sub">Всё делается в игре.</p>
+<ol class="steps">
+<li><b>Собери заказ на сайте</b>Добавь товары, впиши ник в Minecraft и свой Discord. Заходить в игру не нужно.</li>
+<li><b>Оформи заказ</b>Ты получишь номер заказа и готовый текст.</li>
+<li><b>Отправь текст в Discord</b>Продавец подтвердит заказ и выдаст товар в игре.</li>
+</ol></div></section>
+<section id="support"><div class="wrap">
+<h2>Поддержка</h2><p class="sub">Проблема с заказом? Напиши в Discord любому продавцу из списка. Назови номер заказа и свой ник.</p>
+<div class="grid" id="staff"></div>
+<p><a class="btn" id="dlink" href="#" target="_blank" rel="noopener noreferrer" hidden>Открыть наш Discord</a></p>
+</div></section>
+</main>
+
+<button class="btn" id="cartfab"><span id="open" style="pointer-events:none">Заказ</span><b id="cnt">0</b></button>
+<footer><div class="wrap">Игровой магазин «Красная роза». Minecraft — торговая марка Mojang Synergies AB.</div></footer>
+
+<div id="shade"></div>
+<aside id="drawer" aria-label="Заказ">
+<div class="row"><h2 class="px" style="font-size:24px">Твой заказ</h2><button class="q" id="close" aria-label="Закрыть">✕</button></div>
+<div id="items"></div>
+<div class="row px" style="font-size:20px"><span>К оплате</span><span id="total"></span></div>
+<label for="nick" style="margin-top:12px">Игровой ник</label>
+<input id="nick" maxlength="16" placeholder="Steve_2010" autocomplete="off">
+<label for="dc">Твой Discord</label><input id="dc" maxlength="32" placeholder="ник в Discord" autocomplete="off">
+<button class="btn" id="buy">Оформить заказ</button>
+<div class="msg" id="msg" role="status"></div>
+<button class="btn alt" id="cpo" hidden style="margin-top:8px">Скопировать текст заказа</button>
+</aside>
+
+<script src="config.js"></script>
+<script>
+var P=[{"id":1,"c":"Ресурсы","n":"Песок душ","p":1,"e":"⏳","bg":"#6b5a4a","d":"Стак","u":"ар"},{"id":2,"c":"Ресурсы","n":"Высохший гаст","p":4,"e":"👻","bg":"#9aa0a6","d":"8 шт","u":"ар"},{"id":3,"c":"Ресурсы","n":"Плачущий обсидиан","p":5,"e":"🟪","bg":"#4b1d7a","d":"Стак","u":"ар"},{"id":4,"c":"Ресурсы","n":"Редстоуновый блок","p":9,"e":"🟥","bg":"#c0392b","d":"Стак","u":"ар"},{"id":5,"c":"Ресурсы","n":"Кожа","p":4,"e":"🟫","bg":"#8a5a2b","d":"Стак","u":"ар"},{"id":6,"c":"Ресурсы","n":"Костный блок","p":4,"e":"🦴","bg":"#d9d2bd","d":"16 шт","u":"ар"},{"id":7,"c":"Ресурсы","n":"Эндер-перл","p":4,"e":"🔮","bg":"#1f6f5c","d":"16 шт","u":"ар"},{"id":8,"c":"Ресурсы","n":"Тотем бессмертия","p":1,"e":"🗿","bg":"#d4a017","d":"1 шт","u":"ар"},{"id":9,"c":"Ресурсы","n":"Тростник","p":1,"e":"🎋","bg":"#5aa02c","d":"Стак","u":"ар"},{"id":10,"c":"Ресурсы","n":"Железный блок","p":9,"e":"⬜","bg":"#9ea7ad","d":"Стак","u":"ар"},{"id":11,"c":"Ресурсы","n":"Железный слиток","p":1,"e":"🔩","bg":"#b5bcc2","d":"Стак","u":"ар"},{"id":12,"c":"Ресурсы","n":"Серный куб","p":2,"e":"🟨","bg":"#c9b21d","d":"1 шт","u":"ар"},{"id":13,"c":"Ресурсы","n":"Золотой блок","p":9,"e":"🟨","bg":"#e0a800","d":"Стак","u":"ар"},{"id":14,"c":"Ресурсы","n":"Спектральные стрелы","p":2,"e":"🏹","bg":"#d9b44a","d":"Стак","u":"ар"},{"id":15,"c":"Ресурсы","n":"Обсидиан","p":2,"e":"⬛","bg":"#2a1a3a","d":"Стак","u":"ар"},{"id":16,"c":"Ресурсы","n":"Гравий","p":1,"e":"🪨","bg":"#7d7d7d","d":"Стак","u":"ар"},{"id":17,"c":"Ресурсы","n":"Чернит","p":1,"e":"◼️","bg":"#3a3a45","d":"Стак","u":"ар"},{"id":18,"c":"Еда и зелья","n":"Золотая морковь","p":4,"e":"🥕","bg":"#e08a1e","d":"Стак","u":"ар"},{"id":19,"c":"Еда и зелья","n":"Жареная свинина","p":4,"e":"🥩","bg":"#b5651d","d":"Стак","u":"ар"},{"id":20,"c":"Еда и зелья","n":"Зелье огнестойкости","p":1,"e":"🧪","bg":"#e06a1e","d":"3 минуты","u":"ар"},{"id":21,"c":"Зачарования","n":"Починка","p":3,"e":"📘","bg":"#4a7fd0","d":"Книга","u":"ар"},{"id":22,"c":"Зачарования","n":"Прочность 3","p":2,"e":"📘","bg":"#4a7fd0","d":"Книга","u":"ар"},{"id":23,"c":"Зачарования","n":"Эффективность 5","p":2,"e":"📘","bg":"#4a7fd0","d":"Книга","u":"ар"},{"id":24,"c":"Зачарования","n":"Разящий клинок 3","p":2,"e":"📘","bg":"#4a7fd0","d":"Книга","u":"ар"},{"id":25,"c":"Зачарования","n":"Защита 4","p":2,"e":"📘","bg":"#4a7fd0","d":"Книга","u":"ар"},{"id":26,"c":"Зачарования","n":"Добыча 3","p":3,"e":"📘","bg":"#4a7fd0","d":"Книга","u":"ар"},{"id":27,"c":"Зачарования","n":"Плотность 5","p":3,"e":"📘","bg":"#4a7fd0","d":"Книга","u":"ар"},{"id":28,"c":"Зачарования","n":"Невесомость 4","p":3,"e":"📘","bg":"#4a7fd0","d":"Книга","u":"ар"},{"id":29,"c":"Зачарования","n":"Острота 5","p":2,"e":"📘","bg":"#4a7fd0","d":"Книга","u":"ар"},{"id":30,"c":"Зачарования","n":"Заговор огня 2","p":2,"e":"📘","bg":"#4a7fd0","d":"Книга","u":"ар"},{"id":31,"c":"Зачарования","n":"Удача 3","p":2,"e":"📘","bg":"#4a7fd0","d":"Книга","u":"ар"},{"id":32,"c":"Зачарования","n":"Скорость душ 3","p":6,"e":"📘","bg":"#4a7fd0","d":"Книга","u":"ар"},{"id":33,"c":"Зачарования","n":"Подводник","p":2,"e":"📘","bg":"#4a7fd0","d":"Книга","u":"ар"},{"id":34,"c":"Зачарования","n":"Подводное дыхание 3","p":2,"e":"📘","bg":"#4a7fd0","d":"Книга","u":"ар"},{"id":35,"c":"Броня","n":"Топ алм. шлем","p":15,"e":"🪖","bg":"#1fa5b8","d":"Алмазный, топ-зачарования","u":"ар"},{"id":36,"c":"Броня","n":"Топ алм. нагрудник","p":15,"e":"🦺","bg":"#1fa5b8","d":"Алмазный, топ-зачарования","u":"ар"},{"id":37,"c":"Броня","n":"Топ алм. поножи","p":15,"e":"👖","bg":"#1fa5b8","d":"Алмазные, топ-зачарования","u":"ар"},{"id":38,"c":"Броня","n":"Топ алм. ботинки","p":15,"e":"🥾","bg":"#1fa5b8","d":"Алмазные, топ-зачарования","u":"ар"},{"id":39,"c":"Прочее","n":"Бутылка рейдов, 1 ур.","p":1,"e":"🍼","bg":"#7a3fa0","d":"1 шт","u":"ар"},{"id":40,"c":"Прочее","n":"Бутылка рейдов, 2 ур.","p":2,"e":"🍼","bg":"#7a3fa0","d":"1 шт","u":"ар"},{"id":41,"c":"Прочее","n":"Бутылка рейдов, 3 ур.","p":3,"e":"🍼","bg":"#7a3fa0","d":"1 шт","u":"ар"},{"id":42,"c":"Прочее","n":"Бутылка рейдов, 4 ур.","p":4,"e":"🍼","bg":"#7a3fa0","d":"1 шт","u":"ар"},{"id":43,"c":"Прочее","n":"Бутылка рейдов, 5 ур.","p":5,"e":"🍼","bg":"#7a3fa0","d":"1 шт","u":"ар"},{"id":44,"c":"Прочее","n":"Фейерверки","p":3,"e":"🎆","bg":"#d41f3a","d":"Стак","u":"ар"}];
+var cats=["Все","Ресурсы","Еда и зелья","Зачарования","Броня","Прочее"],cur="Все",cart={};
+var $=function(i){return document.getElementById(i)};
+function tabs(){$("tabs").innerHTML="";cats.forEach(function(c){var b=document.createElement("button");b.className="tab";b.textContent=c;b.setAttribute("aria-pressed",c==cur);b.onclick=function(){cur=c;tabs();grid()};$("tabs").appendChild(b)})}
+
+var C={k:"#1b1b1f",w:"#e8f4ff",a:"#7ff3e8",b:"#2bb8c5",c:"#0f6e7a",l:"#e6e6e6",g:"#a8a8a8",d:"#555",y:"#f6d34a",o:"#e08a1e",n:"#7a4a21",t:"#c9a063",r:"#d41f3a",R:"#8a0c1f",p:"#ff8fa3",u:"#9a5fd0",U:"#4b1d7a",e:"#4fbf6a",E:"#1f6f3a"};
+function G(rows,pal){var m={};for(var k in C)m[k]=C[k];for(k in(pal||{}))m[k]=pal[k];var a=[];rows.forEach(function(r){for(var i=0;i<16;i++){var ch=r[i]||".";a.push(ch=="."?null:m[ch])}});while(a.length<256)a.push(null);return a}
+function rn(s){return function(){s=(s*9301+49297)%233280;return s/233280}}
+function B(base,hi,lo,seed){var r=rn(seed),a=[];for(var i=0;i<256;i++){var v=r();a.push(v<.18?lo:v>.84?hi:base)}return a}
+function P_(a,l,c){l.forEach(function(p){a[p[1]*16+p[0]]=c})}
+function R_(a,x0,y0,x1,y1,c){for(var y=y0;y<=y1;y++)for(var x=x0;x<=x1;x++)a[y*16+x]=c}
+function metal(base,hi,lo){var a=B(base,base,base,1);for(var i=0;i<16;i++){a[i]=hi;a[i*16]=hi;a[15*16+i]=lo;a[i*16+15]=lo}for(i=3;i<=12;i++){a[3*16+i]=lo;a[12*16+i]=hi;a[i*16+3]=lo;a[i*16+12]=hi}R_(a,4,4,11,11,base);return a}
+function disc(c0,c1,c2,hl){var a=[];for(var y=0;y<16;y++)for(var x=0;x<16;x++){var d=Math.sqrt((x-7.5)*(x-7.5)+(y-7.5)*(y-7.5));a.push(d>6.6?null:d>5.6?"#0f2e2a":d>3.6?c0:d>1.8?c1:c2)}P_(a,[[5,5],[6,5],[5,6]],hl);return a}
+function ico(n){var a,m;
+if(/^(Починка|Прочность|Эфф|Разящ|Защита|Добыча|Плотн|Невесом|Острот|Заговор|Удача|Скорость|Подвод)/.test(n))return G(["","","..kkkkkkkkkkkk..",".kuuuuuuuuuuuuk.",".kuUUUUUUUUUUuk.",".kuUUUUyyUUUUuk.",".kuUUUyyyyUUUuk.",".kuUUUUyyUUUUuk.",".kuUUUUUUUUUUuk.",".kuUUUUUUUUUUuk.",".kuUUUUUUUUUUuk.",".kuuuuuuuuuuuuk.",".kwwwwwwwwwwwwk.","..kkkkkkkkkkkk.."]);
+var D={a:"#7fe9e0",b:"#2bb8c5",c:"#0f6e7a",k:"#0b2a30"};
+if(/шлем/.test(n))return G(["","","....kkkkkkkk....","...kaaaaaaaak...","..kaabbbbbbaak..","..kabbbbbbbbak..","..kabbbbbbbbak..","..kabbkkkkbbak..","..kabk....kbak..","..kak......kak..","..kk........kk.."],D);
+if(/нагрудник/.test(n))return G(["","..kkkk....kkkk..",".kaaabk..kbaaak.",".kabbbkkkkbbbak.",".kabbbbbbbbbbak.",".kabbbbbbbbbbak.",".kabbbbbbbbbbak.","..kabbbbbbbbak..","..kabbbbbbbbak..","..kabbbbbbbbak..","..kabbbbbbbbak..","..kbbbbbbbbbbk..","..kcccccccccck..","...kkkkkkkkkk..."],D);
+if(/поножи/.test(n))return G(["","...kkkkkkkkkk...","..kaaaaaaaaaak..","..kabbbbbbbbak..","..kabbbbbbbbak..","..kabbbbbbbbak..","..kabbbkkbbbak..","..kabbk..kbbak..","..kabbk..kbbak..","..kabbk..kbbak..","..kabbk..kbbak..","..kbbbk..kbbbk..","..kccck..kccck..","...kkk....kkk..."],D);
+if(/ботинки/.test(n))return G(["","","","","","...kkk....kkk...","..kabbk..kbbak..","..kabbk..kbbak..","..kabbk..kbbak..","..kabbk..kbbak..",".kaabbk..kbbaak.",".kabbbbk.kbbbbak",".kccccck.kccccck","..kkkkk...kkkkk."],D);
+if(/^Песок душ/.test(n)){a=B("#5a4636","#7a6450","#3e2f23",3);P_(a,[[4,5],[5,5],[4,6],[5,6],[10,5],[11,5],[10,6],[11,6]],"#241810");R_(a,5,10,10,11,"#241810");return a}
+if(/гаст/.test(n)){a=B("#b9bec3","#dfe3e6","#8d939a",5);R_(a,3,5,5,7,"#2a2d33");R_(a,10,5,12,7,"#2a2d33");R_(a,6,10,9,12,"#2a2d33");return a}
+if(/Плачущий/.test(n)){a=B("#1c1030","#3a2a5a","#0e0818",9);[[3,3],[3,4],[3,5],[3,6],[8,2],[8,3],[8,4],[12,4],[12,5],[12,6],[12,7],[12,8]].forEach(function(p){a[p[1]*16+p[0]]="#c76bff"});return a}
+if(/^Обсидиан/.test(n))return B("#1c1030","#3d2b60","#0e0818",11);
+if(/Редстоун/.test(n)){a=B("#b01212","#e02a2a","#7d0a0a",13);R_(a,7,3,8,12,"#ff5a5a");R_(a,3,7,12,8,"#ff5a5a");return a}
+if(/^Кожа/.test(n)){a=B("#8a5a2b","#a8743d","#5e3b1b",15);[[0,0],[1,0],[0,1],[15,0],[14,0],[15,1],[0,15],[1,15],[0,14],[15,15],[14,15],[15,14]].forEach(function(p){a[p[1]*16+p[0]]=null});return a}
+if(/Костный/.test(n)){a=B("#e5e0c8","#f7f3e0","#c9c3a4",17);for(var y=0;y<16;y++)for(var x=0;x<16;x++)if(x%8==3||x%8==4)a[y*16+x]="#c9c3a4";return a}
+if(/Эндер/.test(n))return disc("#1f8a7a","#2fb89a","#4fd6b6","#d2fff2");
+if(/Тотем/.test(n))return G(["","....kkkkkkkk....","...kyyyyyyyyk...","..kyyyyyyyyyyk..","..kyeekyykeeyk..","..kyyyyyyyyyyk..","..kyyyykkyyyyk..","...kyyyyyyyyk...","....kyyyyyyk....","...kyyyyyyyyk...","..kyyoyyyyoyyk..","...kyyyyyyyyk...","....kyyyyyyk....",".....kkkkkk....."],{y:"#e7c64a",o:"#c88a1e",e:"#2f9e4f"});
+if(/Тростник/.test(n))return G(["....e.....e.....","....eE....eE....","....eE.e..eE....","...eeE.eE.eeE...","....eE.eE.eE....","....eE.eE.eE....","...eeE.eE.eE....","....eE.eE.eeE...","....eE.eE.eE....","....eE.eE.eE....","...eeE.eE.eE....","....eE.eE.eE....","....eE....eE...."]);
+if(/Железный блок/.test(n))return metal("#d6d6d6","#ffffff","#9a9a9a");
+if(/Золотой блок/.test(n))return metal("#f6d34a","#fff0a0","#c18c10");
+if(/слиток/.test(n))return G(["","","","","","","....kkkkkkkk....","...kllllllllk...","..kllllllllggk..",".kllllllllggggk.",".kggggggggggggk.","..kkkkkkkkkkkk.."],{l:"#e6e6e6",g:"#a8a8a8"});
+if(/Серный/.test(n)){a=B("#e3cf2a","#f4e866","#b09a12",19);R_(a,4,5,5,6,"#3a3205");R_(a,10,5,11,6,"#3a3205");R_(a,5,10,10,11,"#3a3205");return a}
+if(/Гравий/.test(n))return B("#8a8a8a","#b5b0aa","#5e5e5e",21);
+if(/Чернит/.test(n))return B("#2b2f3a","#454b5c","#171a22",23);
+if(/Спектр/.test(n)){a=[];for(var i=0;i<256;i++)a.push(null);for(i=0;i<10;i++){a[(12-i)*16+3+i]="#e08a1e";a[(13-i)*16+3+i]="#a8641a"}P_(a,[[13,2],[12,3],[13,3],[14,3],[13,4],[12,2],[14,2],[12,4],[14,1]],"#f6d34a");P_(a,[[2,12],[3,12],[2,13],[3,14],[2,14],[1,13],[4,14]],"#fff6c2");return a}
+if(/Золотая морковь/.test(n)){a=[];for(i=0;i<256;i++)a.push(null);for(i=0;i<10;i++){var w=3-Math.floor(i/4);for(var d=0;d<w;d++){a[(13-i)*16+2+i+d]=d==0?"#f6d34a":"#e0a82a";a[(13-i-1)*16+2+i+d]="#f6d34a"}}P_(a,[[12,3],[13,2],[12,2],[13,3],[14,2],[11,3],[14,1]],"#4fbf6a");return a}
+if(/свинина/.test(n)){a=[];for(var y=0;y<16;y++)for(var x=0;x<16;x++){var e=Math.pow((x-7.5)/6.5,2)+Math.pow((y-9)/4.8,2);a.push(e>1?null:e>.72?"#4a2a12":y<8?"#c47a3a":"#9a5a24")}R_(a,11,3,12,4,"#f2efe2");P_(a,[[10,5],[11,5],[10,6]],"#f2efe2");return a}
+if(/Зелье/.test(n))return G(["","......knnk......","......kwwk......","......kwwk......",".....kwwwwk.....","...kwwwwwwwwk...","..kwwoooooowwk..","..kwoooooooowk..","..kwoooooooowk..","..kwoooooooowk..","..kwoooooooowk..","...kwoooooowk...","....kkkkkkkk...."],{w:"#cfe9ff",o:"#e8761e"});
+if(/Бутылка/.test(n))return G(["","......knnk......","......kwwk......","......kwwk......",".....kwwwwk.....","...kwwwwwwwwk...","..kwwoooooowwk..","..kwoooooooowk..","..kwoooooooowk..","..kwoooooooowk..","..kwoooooooowk..","...kwoooooowk...","....kkkkkkkk...."],{w:"#b8d4cf",o:"#1f6f6a"});
+if(/Фейерверк/.test(n)){a=[];for(i=0;i<256;i++)a.push(null);for(i=0;i<9;i++){a[(13-i)*16+3+i]="#8a5a2b";a[(12-i)*16+3+i]="#6a4018"}P_(a,[[12,3],[13,2],[12,2],[13,3],[11,4],[12,4],[11,3],[13,1]],"#d41f3a");P_(a,[[2,14],[3,14],[2,13],[1,15]],"#f6d34a");return a}
+return B("#7a4a21","#9a6a3f","#4e2e12",29)}
+function icon(x){var a=ico(x.n),s='<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">';
+for(var y=0;y<16;y++){var x0=0;while(x0<16){var c=a[y*16+x0];if(!c){x0++;continue}var x1=x0;while(x1+1<16&&a[y*16+x1+1]==c)x1++;s+='<rect x="'+x0+'" y="'+y+'" width="'+(x1-x0+1)+'" height="1" fill="'+c+'"/>';x0=x1+1}}
+var m=x.n.match(/(\d) ур/);if(m)s+='<text x="15.6" y="15.6" text-anchor="end" font-size="6.5" font-weight="700" fill="#fff" stroke="#000" stroke-width=".7" paint-order="stroke">'+m[1]+'</text>';return s+'</svg>'}
+function grid(){$("grid").innerHTML=P.filter(function(x){return cur=="Все"||x.c==cur}).map(function(x){
+return '<div class="card"><div class="thumb">'+icon(x)+'</div><div class="in"><h3>'+x.n+'</h3><p>'+x.d+'</p><div class="row"><span class="price">'+x.p+' ар</span><button class="btn" data-id="'+x.id+'">Добавить</button></div></div></div>'}).join("");
+document.querySelectorAll("[data-id]").forEach(function(b){b.onclick=function(){add(+b.dataset.id,1)}})}
+function add(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];draw()}
+function sums(){var t=0;P.forEach(function(x){if(cart[x.id])t+=cart[x.id]*x.p});return t}
+function fmt(t){return t+" ар"}
+function draw(){var n=0,h="";P.forEach(function(x){var q=cart[x.id];if(q){n+=q;h+='<div class="it"><span>'+x.n+'</span><button class="q" data-m="'+x.id+'" aria-label="Меньше">−</button><span>'+q+'</span><button class="q" data-p="'+x.id+'" aria-label="Больше">+</button><span class="px">'+q*x.p+' '+x.u+'</span></div>'}});
+$("items").innerHTML=h||'<p class="sub">Пока пусто. Добавь товары из каталога.</p>';$("total").textContent=fmt(sums());$("cnt").textContent=n;
+document.querySelectorAll("[data-m]").forEach(function(b){b.onclick=function(){add(+b.dataset.m,-1)}});
+document.querySelectorAll("[data-p]").forEach(function(b){b.onclick=function(){add(+b.dataset.p,1)}})}
+function tog(o){$("drawer").classList.toggle("open",o);$("shade").classList.toggle("open",o)}
+$("cartfab").onclick=function(){tog(true)};$("close").onclick=$("shade").onclick=function(){tog(false)};
+$("copy").onclick=function(){try{navigator.clipboard.writeText($("co").textContent.replace(/\u00a0/g," "))}catch(e){}$("copy").textContent="Скопировано"};
+var lastT="";
+$("buy").onclick=function(){var m=$("msg"),nick=$("nick").value.trim(),dc=$("dc").value.trim();m.style.display="block";$("cpo").hidden=true;
+if(!Object.keys(cart).length){m.textContent="Добавь хотя бы один товар.";return}
+if(!/^[A-Za-z0-9_]{3,16}$/.test(nick)){m.textContent="Ник в Minecraft: 3–16 символов, латиница, цифры и «_».";return}
+if(dc.length<2){m.textContent="Укажи свой Discord, чтобы продавец мог с тобой связаться.";return}
+var no="КР-"+Math.floor(1000+Math.random()*9000);
+lastT="Заказ "+no+"\nMinecraft: "+nick+"\nDiscord: "+dc+"\n"+P.filter(function(x){return cart[x.id]}).map(function(x){return "• "+x.n+" ("+x.d+") x"+cart[x.id]}).join("\n")+"\nИтого: "+fmt(sums());
+m.textContent="Заказ принят, номер "+no+".\nОтправь этот текст в Discord магазина:\n\n"+lastT;$("cpo").hidden=false};
+$("cpo").onclick=function(){try{navigator.clipboard.writeText(lastT)}catch(e){}$("cpo").textContent="Скопировано"};
+/* поддержка и панель владельца */
+var S=window.SHOP||{invite:"",staff:[]};if(S.coords)$("co").textContent=S.coords;
+function okUrl(u){return /^https:\/\/(discord\.gg|discord\.com)\//.test(u)}
+function staff(){var g=$("staff");g.innerHTML="";
+if(!S.staff.length){var p=document.createElement("p");p.className="sub";p.textContent="Список сотрудников скоро появится.";g.appendChild(p)}
+S.staff.forEach(function(x){var c=document.createElement("div");c.className="card";var i=document.createElement("div");i.className="in";
+var h=document.createElement("h3");h.textContent=x.n;var p=document.createElement("p");p.textContent=x.r||"Сотрудник магазина";
+var b=document.createElement("button");b.className="btn alt";b.textContent="Скопировать ник";b.onclick=function(){try{navigator.clipboard.writeText(x.n)}catch(e){}b.textContent="Скопировано"};
+i.appendChild(h);i.appendChild(p);i.appendChild(b);c.appendChild(i);g.appendChild(c)});
+var l=$("dlink");if(okUrl(S.invite)){l.href=S.invite;l.hidden=false}else{l.hidden=true}}
+(function(){var c=$("fx"),x=c.getContext("2d"),w,h,p=[];function rs(){w=c.width=innerWidth;h=c.height=innerHeight}rs();addEventListener("resize",rs);
+for(var i=0;i<60;i++)p.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+.6,v:Math.random()*.25+.05,a:Math.random()*.6+.2});
+function f(){x.clearRect(0,0,w,h);p.forEach(function(q){q.y-=q.v;if(q.y<-5){q.y=h+5;q.x=Math.random()*w}x.beginPath();x.fillStyle="rgba(255,70,90,"+q.a+")";x.arc(q.x,q.y,q.r,0,6.3);x.fill()});if(!rm)requestAnimationFrame(f)}
+var rm=matchMedia("(prefers-reduced-motion:reduce)").matches;f()})();
+staff();
+
+tabs();grid();draw();
+</script>
+</body>
+</html>
