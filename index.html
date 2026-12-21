@@ -23,7 +23,7 @@ header h1{font-size:clamp(30px,6.5vw,60px);letter-spacing:.08em;text-transform:u
 .nav{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
 .nav a{border:1px solid var(--line);color:var(--rose);background:var(--pill);padding:10px 24px;border-radius:999px;text-decoration:none;transition:box-shadow .2s,color .2s}
 .nav a:hover,.nav a.on{color:#fff;box-shadow:var(--glow);border-color:var(--rose)}
-.btn{background:var(--btnbg);color:var(--ink);border:1px solid var(--rose);padding:10px 22px;border-radius:999px;font-weight:700;box-shadow:var(--glow);transition:background .15s}
+.btn{background:var(--btnbg);color:var(--ink);border:1px solid var(--rose);padding:10px 22px;border-radius:999px;font-weight:700;box-shadow:var(--glow);transition:background .15s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .btn:hover{background:var(--btnbg2)}
 .btn.alt{background:var(--pill);border-color:var(--line);box-shadow:none;font-weight:400}
 .logo{width:min(230px,60vw);margin:32px auto 0;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--glow)}
@@ -45,7 +45,7 @@ section h2{font-size:30px;margin-bottom:6px;text-shadow:0 0 14px var(--tg2)}
 .in{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
 .in h3{font-size:16px}
 .in p{margin:0;color:var(--muted);font-size:13px;flex:1}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .price{font-weight:700;font-size:18px;color:var(--gold)}
 .in .btn{padding:6px 12px;font-size:14px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:s;padding:0;list-style:none;max-width:900px;margin:0 auto}
@@ -182,7 +182,7 @@ function P_(a,l,c){l.forEach(function(p){a[p[1]*16+p[0]]=c})}
 function R_(a,x0,y0,x1,y1,c){for(var y=y0;y<=y1;y++)for(var x=x0;x<=x1;x++)a[y*16+x]=c}
 function metal(base,hi,lo){var a=B(base,base,base,1);for(var i=0;i<16;i++){a[i]=hi;a[i*16]=hi;a[15*16+i]=lo;a[i*16+15]=lo}for(i=3;i<=12;i++){a[3*16+i]=lo;a[12*16+i]=hi;a[i*16+3]=lo;a[i*16+12]=hi}R_(a,4,4,11,11,base);return a}
 function disc(c0,c1,c2,hl){var a=[];for(var y=0;y<16;y++)for(var x=0;x<16;x++){var d=Math.sqrt((x-7.5)*(x-7.5)+(y-7.5)*(y-7.5));a.push(d>6.6?null:d>5.6?"#0f2e2a":d>3.6?c0:d>1.8?c1:c2)}P_(a,[[5,5],[6,5],[5,6]],hl);return a}
-function ico(n){var a,m;
+function ico(n){var a;
 if(/Смоляные/.test(n)){a=B("#d9631a","#f08a30","#a8440c",31);for(var i=0;i<16;i++){a[5*16+i]="#8a3406";a[10*16+i]="#8a3406"}return a}
 if(/^Мох/.test(n))return B("#5a8a2a","#78a83a","#3e6a1c",33);
 if(/Тыква/.test(n)){a=B("#d98a1e","#f0a63a","#a8640c",34);for(var y=0;y<16;y++)for(var x=0;x<16;x++)if(x%5==0)a[y*16+x]="#a8640c";return a}
@@ -255,17 +255,24 @@ var no=SH[cs].pre+"-"+Math.floor(1000+Math.random()*9000);
 lastT="Заказ "+no+" ("+SH[cs].n+")\nMinecraft: "+nick+"\nDiscord: "+dc+"\n"+P.filter(function(x){return cart[x.id]}).map(function(x){return "• "+x.n+" ("+x.d+") x"+cart[x.id]}).join("\n")+"\nИтого: "+fmt(sums());
 m.textContent="Заказ принят, номер "+no+".\nОтправь этот текст в Discord магазина:\n\n"+lastT;$("cpo").hidden=false};
 $("cpo").onclick=function(){try{navigator.clipboard.writeText(lastT)}catch(e){}$("cpo").textContent="Скопировано"};
+
 /* поддержка и панель владельца */
-var S=window.SHOP||{invite:"",staff:[]};
+var S=window.SHOP||{invite:"",coords:"",staff:[]};
+function normDc(v){v=String(v||"").trim();if(/^\d{15,22}$/.test(v))return"https://discord.com/users/"+v;return v}
 function okUrl(u){return /^https:\/\/(discord\.gg|discord\.com)\//.test(u)}
-function hd(x){return /главн/i.test(x.r||"")?1:0}
-function staff(){var g=$("staff");g.innerHTML="";var L=S.staff.filter(function(x){return !x.s||x.s=="all"||x.s==cs});L.sort(function(a,b){return hd(b)-hd(a)});
+function hd(x){return /главн|владел/i.test(x.r||"")?1:0}
+function staff(){var g=$("staff");g.innerHTML="";var L=(S.staff||[]).filter(function(x){return !x.s||x.s=="all"||x.s==cs});L.sort(function(a,b){return hd(b)-hd(a)});
 if(!L.length){var p=document.createElement("p");p.className="sub";p.textContent="Список сотрудников скоро появится.";g.appendChild(p)}
 L.forEach(function(x,i){var c=document.createElement("div");c.className="card"+(hd(x)?" head":"");c.style.setProperty("--i",i);var n=document.createElement("div");n.className="in";
 var h=document.createElement("h3");h.textContent=x.n;var p=document.createElement("p");p.textContent=(hd(x)?"👑 ":"")+(x.r||"Продавец");
+var row=document.createElement("div");row.className="row";
 var b=document.createElement("button");b.className="btn alt";b.textContent="Скопировать ник";b.onclick=function(){try{navigator.clipboard.writeText(x.n)}catch(e){}b.textContent="Скопировано"};
-n.appendChild(h);n.appendChild(p);n.appendChild(b);c.appendChild(n);g.appendChild(c)});
+row.appendChild(b);
+var url=normDc(x.dc);
+if(okUrl(url)){var a=document.createElement("a");a.className="btn";a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Discord";row.appendChild(a)}
+n.appendChild(h);n.appendChild(p);n.appendChild(row);c.appendChild(n);g.appendChild(c)});
 var l=$("dlink");if(okUrl(S.invite)){l.href=S.invite;l.hidden=false}else{l.hidden=true}}
+
 (function(){var c=$("fx"),x=c.getContext("2d"),w,h,p=[];function rs(){w=c.width=innerWidth;h=c.height=innerHeight}rs();addEventListener("resize",rs);
 for(var i=0;i<60;i++)p.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+.6,v:Math.random()*.25+.05,a:Math.random()*.6+.2});
 function f(){x.clearRect(0,0,w,h);p.forEach(function(q){q.y-=q.v;if(q.y<-5){q.y=h+5;q.x=Math.random()*w}x.beginPath();x.fillStyle="rgba("+(document.documentElement.getAttribute("data-shop")=="white"?"205,225,255":"255,70,90")+","+q.a+")";x.arc(q.x,q.y,q.r,0,6.3);x.fill()});if(!rm)requestAnimationFrame(f)}
@@ -286,17 +293,22 @@ var q0=(location.search.match(/shop=(rose|white)/)||[])[1],s0=q0;if(!s0){try{s0=
 setShop(SH[s0]?s0:"rose");
 var io=window.IntersectionObserver&&new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12});
 document.querySelectorAll("section h2,section>.wrap>.sub,.steps li,#support .grid,.tabs").forEach(function(e){e.classList.add("rv");if(io)io.observe(e);else e.classList.add("in")});
+
 /* редактор персонала */
-function eShow(){var on=location.hash=="#editor";$("ed").hidden=!on;if(on){try{var d=localStorage.getItem("staffDraft");if(d&&!eShow.d){S.staff=JSON.parse(d);eShow.d=1}}catch(e){}$("ei").value=S.invite||"";staff();eRender();$("ed").scrollIntoView({behavior:"smooth"})}}
-function eRender(){var l=$("el");l.innerHTML="";S.staff.forEach(function(x,i){var d=document.createElement("div");d.className="it";var t=document.createElement("span");t.textContent=x.n+" · "+(x.r||"Продавец")+" · "+({rose:"Красная роза",white:"Белая роза"}[x.s]||"Оба магазина");
+function eShow(){var on=location.hash==="#editor";$("ed").hidden=!on;if(on){try{var d=localStorage.getItem("staffDraft");if(d&&!eShow.d){S.staff=JSON.parse(d);eShow.d=1}}catch(e){}$("ei").value=S.invite||"";staff();eRender();$("ed").scrollIntoView({behavior:"smooth"})}}
+function eRender(){var l=$("el");l.innerHTML="";(S.staff||[]).forEach(function(x,i){var d=document.createElement("div");d.className="it";
+var t=document.createElement("span");t.textContent=x.n+" · "+(x.r||"Продавец")+" · "+({rose:"Красная роза",white:"Белая роза"}[x.s]||"Оба магазина");
+var edc=document.createElement("button");edc.className="q";edc.textContent="🔗";edc.title="Изменить Discord";edc.onclick=function(){var v=prompt("Ссылка или ID Discord для "+x.n,x.dc||"");if(v===null)return;x.dc=normDc(v);eSave()};
 var h=document.createElement("button");h.className="q";h.textContent="👑";h.title="Сделать главным";h.onclick=function(){x.r="Главный";eSave()};
-var b=document.createElement("button");b.className="q";b.textContent="✕";b.setAttribute("aria-label","Удалить");b.onclick=function(){S.staff.splice(i,1);eSave()};d.appendChild(t);d.appendChild(h);d.appendChild(b);l.appendChild(d)})}
+var b=document.createElement("button");b.className="q";b.textContent="✕";b.setAttribute("aria-label","Удалить");b.onclick=function(){S.staff.splice(i,1);eSave()};
+d.appendChild(t);d.appendChild(edc);d.appendChild(h);d.appendChild(b);l.appendChild(d)})}
 function eSave(){try{localStorage.setItem("staffDraft",JSON.stringify(S.staff))}catch(e){}staff();eRender()}
-$("ea").onclick=function(){var n=$("en").value.trim();if(!n)return;S.staff.push({n:n.slice(0,40),r:$("er").value,s:$("es").value});$("en").value="";eSave()};
+$("ea").onclick=function(){var n=$("en").value.trim();if(!n)return;var v=prompt("ID или ссылка Discord (необязательно)","")||"";S.staff.push({n:n.slice(0,40),r:$("er").value,s:$("es").value,dc:normDc(v)});$("en").value="";eSave()};
 $("ei").oninput=function(){S.invite=this.value.trim();staff()};
 $("ec").onclick=function(){var t="// Настройки магазинов. Редактируй только этот файл.\nwindow.SHOP = "+JSON.stringify(S,null,2)+";\n";try{navigator.clipboard.writeText(t)}catch(e){}$("est").textContent="Скопировано. Вставь в config.js."};
 $("ex").onclick=function(){try{localStorage.removeItem("staffDraft")}catch(e){}S.staff=JSON.parse(JSON.stringify((window.SHOP&&window.SHOP.staff)||[]));staff();eRender()};
 addEventListener("hashchange",eShow);eShow();
+
 /* круги на воде и звук кликов */
 var snd=1,AC=null;try{snd=localStorage.getItem("snd")==="0"?0:1}catch(e){}
 function sndUi(){$("snd").textContent=snd?"🔊":"🔇"}sndUi();
