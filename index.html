@@ -48,7 +48,6 @@
       display: flex; flex-direction: column; gap: 8px;
     }
     .thumb {
-      position: relative;
       height: 84px;
       border-radius: 10px;
       overflow: hidden;
@@ -56,19 +55,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-    .thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      image-rendering: pixelated;
-      display: block;
-    }
-    .thumb .fallback-emoji {
-      position: relative;
-      z-index: 2;
-      font-size: 34px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+      font-size: 32px;
     }
     .meta { color: var(--muted); font-size: 13px; }
     .price { font-weight: 700; }
@@ -222,117 +209,6 @@
       {"id":126,"c":"Прочее","n":"Фейерверки","p":1,"d":"Стак","u":"ар"},
       {"id":127,"c":"Прочее","n":"Черепашье яйцо","p":8,"d":"5 шт","u":"ар"}
     ];
-
-    var TEXTURE_MAP = {
-      "Песок душ": { file: "soul_sand.png", bg: "#5c4a3a", accent: "#3b2e24", glyph: "⏳" },
-      "Высохший гаст": { file: "ghast_tear.png", bg: "#8f98a3", accent: "#cfd6de", glyph: "👻" },
-      "Плачущий обсидиан": { file: "crying_obsidian.png", bg: "#29183d", accent: "#7b3fe4", glyph: "🟪" },
-      "Редстоуновый блок": { file: "redstone_block.png", bg: "#9e1b1b", accent: "#ff3b3b", glyph: "🟥" },
-      "Кожа": { file: "leather.png", bg: "#7a4923", accent: "#b8743d", glyph: "🟫" },
-      "Костный блок": { file: "bone_block.png", bg: "#cfc7ad", accent: "#efe9d6", glyph: "🦴" },
-      "Эндер-перл": { file: "ender_pearl.png", bg: "#144d43", accent: "#27b89c", glyph: "🔮" },
-      "Тотем бессмертия": { file: "totem_of_undying.png", bg: "#9c7212", accent: "#f2c94c", glyph: "🗿" },
-      "Тростник": { file: "sugar_cane.png", bg: "#437d22", accent: "#8fd152", glyph: "🎋" },
-      "Железный блок": { file: "iron_block.png", bg: "#8f979e", accent: "#dce2e8", glyph: "⬜" },
-      "Железный слиток": { file: "iron_ingot.png", bg: "#9ca4ab", accent: "#e5eaee", glyph: "🔩" },
-      "Золотой слиток": { file: "gold_ingot.png", bg: "#b58512", accent: "#ffd447", glyph: "🟨" },
-      "Золотой блок": { file: "gold_block.png", bg: "#c49114", accent: "#ffe066", glyph: "🟨" },
-      "Серный куб": { file: "magma_cream.png", bg: "#9e7c14", accent: "#f5cf3d", glyph: "🟨" },
-      "Спектральные стрелы": { file: "spectral_arrow.png", bg: "#a68526", accent: "#ffe678", glyph: "🏹" },
-      "Обсидиан": { file: "obsidian.png", bg: "#1b1226", accent: "#4d2c7a", glyph: "⬛" },
-      "Гравий": { file: "gravel.png", bg: "#65676b", accent: "#9a9da3", glyph: "🪨" },
-      "Чернит": { file: "blackstone.png", bg: "#292933", accent: "#545466", glyph: "◼️" },
-      "Золотая морковь": { file: "golden_carrot.png", bg: "#b86b11", accent: "#ffbe3b", glyph: "🥕" },
-      "Жареная свинина": { file: "cooked_porkchop.png", bg: "#8a4818", accent: "#d17b3b", glyph: "🥩" },
-      "Свинина": { file: "porkchop.png", bg: "#a8565a", accent: "#eb969a", glyph: "🥩" },
-      "Зелье огнестойкости": { file: "potion_fire_resistance.png", bg: "#9c4212", accent: "#ff9b38", glyph: "🧪" },
-      "Починка": { file: "enchanted_book.png", bg: "#2c4f8a", accent: "#b87cff", glyph: "📘" },
-      "Прочность 3": { file: "enchanted_book.png", bg: "#2c4f8a", accent: "#b87cff", glyph: "📘" },
-      "Прочность III": { file: "enchanted_book.png", bg: "#2c4f8a", accent: "#b87cff", glyph: "📘" },
-      "Эффективность 5": { file: "enchanted_book.png", bg: "#2c4f8a", accent: "#b87cff", glyph: "📘" },
-      "Разящий клинок 3": { file: "enchanted_book.png", bg: "#2c4f8a", accent: "#b87cff", glyph: "📘" },
-      "Защита 4": { file: "enchanted_book.png", bg: "#2c4f8a", accent: "#b87cff", glyph: "📘" },
-      "Добыча 3": { file: "enchanted_book.png", bg: "#2c4f8a", accent: "#b87cff", glyph: "📘" },
-      "Плотность 5": { file: "enchanted_book.png", bg: "#2c4f8a", accent: "#b87cff", glyph: "📘" },
-      "Невесомость 4": { file: "enchanted_book.png", bg: "#2c4f8a", accent: "#b87cff", glyph: "📘" },
-      "Острота 5": { file: "enchanted_book.png", bg: "#2c4f8a", accent: "#b87cff", glyph: "📘" },
-      "Заговор огня 2": { file: "enchanted_book.png", bg: "#2c4f8a", accent: "#b87cff", glyph: "📘" },
-      "Удача 3": { file: "enchanted_book.png", bg: "#2c4f8a", accent: "#b87cff", glyph: "📘" },
-      "Скорость душ 3": { file: "enchanted_book.png", bg: "#2c4f8a", accent: "#b87cff", glyph: "📘" },
-      "Подводник": { file: "enchanted_book.png", bg: "#2c4f8a", accent: "#b87cff", glyph: "📘" },
-      "Подводное дыхание 3": { file: "enchanted_book.png", bg: "#2c4f8a", accent: "#b87cff", glyph: "📘" },
-      "Топ алм. шлем": { file: "diamond_helmet.png", bg: "#156d7d", accent: "#54f0ff", glyph: "🪖" },
-      "Топ алм. нагрудник": { file: "diamond_chestplate.png", bg: "#156d7d", accent: "#54f0ff", glyph: "🦺" },
-      "Топ алм. поножи": { file: "diamond_leggings.png", bg: "#156d7d", accent: "#54f0ff", glyph: "👖" },
-      "Топ алм. ботинки": { file: "diamond_boots.png", bg: "#156d7d", accent: "#54f0ff", glyph: "🥾" },
-      "Бутылка рейдов, 1 ур.": { file: "ominous_bottle.png", bg: "#4e2669", accent: "#c77dff", glyph: "🍼" },
-      "Бутылка рейдов, 2 ур.": { file: "ominous_bottle.png", bg: "#4e2669", accent: "#c77dff", glyph: "🍼" },
-      "Бутылка рейдов, 3 ур.": { file: "ominous_bottle.png", bg: "#4e2669", accent: "#c77dff", glyph: "🍼" },
-      "Бутылка рейдов, 4 ур.": { file: "ominous_bottle.png", bg: "#4e2669", accent: "#c77dff", glyph: "🍼" },
-      "Бутылка рейдов, 5 ур.": { file: "ominous_bottle.png", bg: "#4e2669", accent: "#c77dff", glyph: "🍼" },
-      "Фейерверки": { file: "firework_rocket.png", bg: "#8c1d30", accent: "#ff6b81", glyph: "🎆" },
-      "Изумруд": { file: "emerald.png", bg: "#186b3a", accent: "#39e67c", glyph: "❇️" },
-      "Порох": { file: "gunpowder.png", bg: "#575a61", accent: "#9ea4b0", glyph: "💥" },
-      "Кварц": { file: "quartz.png", bg: "#a89f96", accent: "#f2ece6", glyph: "◇" },
-      "Бамбук": { file: "bamboo.png", bg: "#4c7d28", accent: "#99d455", glyph: "🎋" },
-      "Соты": { file: "honeycomb.png", bg: "#b57412", accent: "#ffc43b", glyph: "🍯" },
-      "Панцирь": { file: "scute.png", bg: "#2b7a52", accent: "#6de3a5", glyph: "🐢" },
-      "Цветок визера": { file: "wither_rose.png", bg: "#24242b", accent: "#8c8ca6", glyph: "🥀" },
-      "Смоляные блоки": { file: "resin_block.png", bg: "#9c4714", accent: "#ff8d3b", glyph: "🟧" },
-      "Рыхлый снег": { file: "powder_snow.png", bg: "#9eb3c2", accent: "#e8f3fa", glyph: "❄️" },
-      "Мох": { file: "moss_block.png", bg: "#3f6925", accent: "#7ec246", glyph: "🌿" },
-      "Тыква": { file: "pumpkin.png", bg: "#9e4d12", accent: "#ff952b", glyph: "🎃" },
-      "Блок мёда": { file: "honey_block.png", bg: "#b57b14", accent: "#ffd042", glyph: "🍯" },
-      "Эндер-сундук": { file: "ender_chest.png", bg: "#132933", accent: "#28d6b6", glyph: "🧳" },
-      "Динамит": { file: "tnt.png", bg: "#8c2323", accent: "#f2e8cf", glyph: "🧨" },
-      "Черепашье яйцо": { file: "turtle_egg.png", bg: "#a8a287", accent: "#f2ecd5", glyph: "🥚" }
-    };
-
-    function svgTextureDataUrl(item) {
-      var meta = TEXTURE_MAP[item.n] || {};
-      var bg = item.bg || meta.bg || "#2b3342";
-      var accent = meta.accent || "#6b7a94";
-      var svg =
-        '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 16 16" shape-rendering="crispEdges">' +
-        '<rect width="16" height="16" fill="' + bg + '"/>' +
-        '<rect x="1" y="1" width="14" height="14" fill="none" stroke="' + accent + '" stroke-opacity="0.45" stroke-width="1"/>' +
-        '<rect x="3" y="3" width="10" height="10" fill="' + accent + '" fill-opacity="0.22"/>' +
-        '<rect x="4" y="4" width="3" height="3" fill="' + accent + '" fill-opacity="0.5"/>' +
-        '<rect x="9" y="9" width="3" height="3" fill="#ffffff" fill-opacity="0.16"/>' +
-        '</svg>';
-      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-    }
-
-    function createThumb(item) {
-      var meta = TEXTURE_MAP[item.n] || {};
-      var thumb = document.createElement("div");
-      thumb.className = "thumb";
-      thumb.style.background = item.bg || meta.bg || "#2b3342";
-
-      var img = document.createElement("img");
-      img.alt = item.n;
-      img.loading = "lazy";
-      var candidates = meta.file
-        ? ["textures/" + meta.file, "textures/" + item.id + ".png", svgTextureDataUrl(item)]
-        : ["textures/" + item.id + ".png", svgTextureDataUrl(item)];
-      var idx = 0;
-
-      function tryNext() {
-        if (idx >= candidates.length) return;
-        img.src = candidates[idx++];
-      }
-      img.onerror = tryNext;
-      tryNext();
-
-      var emoji = document.createElement("span");
-      emoji.className = "fallback-emoji";
-      emoji.textContent = item.e || meta.glyph || "📦";
-
-      thumb.appendChild(img);
-      thumb.appendChild(emoji);
-      return thumb;
-    }
-
     var SH = {
       rose: {
         n: "Красная роза",
@@ -347,6 +223,85 @@
         t: "Блоки, ресурсы, еда и зачарования за ар. Собирай заказ на сайте, а продавец выдаст товар в игре."
       }
     };
+
+    const TEXTURE_MAP = {
+      "Спектральные стрелы": "textures/spectral_arrow.png",
+      "Фейерверки": "textures/firework_rocket.png",
+      "Железный слиток": "textures/iron_ingot.png",
+      "Топ алм. шлем": "textures/diamond_helmet.png",
+      "Эндер-перл": "textures/ender_pearl.png",
+      "Золотая морковь": "textures/golden_carrot.png",
+      "Чернит": "textures/ink_sac.png",
+      "Топ алм. ботинки": "textures/diamond_boots.png",
+      "Бутылка рейдов, 1 ур.": "textures/ominous_bottle.png",
+      "Бутылка рейдов, 2 ур.": "textures/ominous_bottle.png",
+      "Бутылка рейдов, 3 ур.": "textures/ominous_bottle.png",
+      "Бутылка рейдов, 4 ур.": "textures/ominous_bottle.png",
+      "Бутылка рейдов, 5 ур.": "textures/ominous_bottle.png",
+      "Кожа": "textures/leather.png",
+      "Топ алм. поножи": "textures/diamond_leggings.png",
+      "Починка": "textures/enchanted_book.png",
+      "Прочность 3": "textures/enchanted_book.png",
+      "Прочность III": "textures/enchanted_book.png",
+      "Эффективность 5": "textures/enchanted_book.png",
+      "Разящий клинок 3": "textures/enchanted_book.png",
+      "Защита 4": "textures/enchanted_book.png",
+      "Добыча 3": "textures/enchanted_book.png",
+      "Плотность 5": "textures/enchanted_book.png",
+      "Невесомость 4": "textures/enchanted_book.png",
+      "Острота 5": "textures/enchanted_book.png",
+      "Заговор огня 2": "textures/enchanted_book.png",
+      "Удача 3": "textures/enchanted_book.png",
+      "Скорость душ 3": "textures/enchanted_book.png",
+      "Подводник": "textures/enchanted_book.png",
+      "Подводное дыхание 3": "textures/enchanted_book.png",
+      "Топ алм. нагрудник": "textures/diamond_chestplate.png",
+      "Тотем бессмертия": "textures/totem_of_undying.png",
+      "Тростник": "textures/sugar_cane.png",
+      "Жареная свинина": "textures/cooked_porkchop.png",
+      "Серный куб": "textures/sulfur_cube_bucket.png",
+      "Зелье огнестойкости": "textures/potion_fire_resistance.png"
+    };
+
+    function getTextureSrc(item) {
+      if (typeof TEXTURE_MAP !== "undefined" && TEXTURE_MAP[item.n]) {
+        return TEXTURE_MAP[item.n];
+      }
+      return "";
+    }
+
+    function createThumb(item) {
+      var wrap = document.createElement("div");
+      wrap.className = "thumb";
+      wrap.style.background = item.bg || "#2b3342";
+
+      var src = getTextureSrc(item);
+      var fallback = document.createElement("span");
+      fallback.textContent = item.e || "📦";
+
+      if (!src) {
+        wrap.appendChild(fallback);
+        return wrap;
+      }
+
+      var img = document.createElement("img");
+      img.src = src;
+      img.alt = item.n;
+      img.loading = "lazy";
+      img.style.width = "100%";
+      img.style.height = "100%";
+      img.style.objectFit = "contain";
+      img.style.imageRendering = "pixelated";
+
+      img.onerror = function () {
+        img.remove();
+        wrap.appendChild(fallback);
+      };
+
+      wrap.appendChild(img);
+      return wrap;
+    }
+
     var cs = "rose", carts = { rose: {}, white: {} }, cart = carts.rose, cats = [], cur = "Все";
     var $ = function(i) { return document.getElementById(i); };
 
@@ -528,3 +483,4 @@
   </script>
 </body>
 </html>
+```[cite: 1]
