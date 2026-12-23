@@ -48,17 +48,25 @@
       display: flex; flex-direction: column; gap: 8px;
     }
     .thumb {
+      width: 100%;
       height: 84px;
       border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 32px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
+    .thumb img, .thumb svg {
+      width: 56px;
+      height: 56px;
+      image-rendering: pixelated;
+      display: block;
+    }
+    .title { font-weight: 600; }
     .meta { color: var(--muted); font-size: 13px; }
     .price { font-weight: 700; }
+    .qty { display: flex; gap: 6px; align-items: center; }
     .sellers-section { margin-top: 28px; }
     .sellers {
       display: grid;
@@ -225,81 +233,119 @@
     };
 
     const TEXTURE_MAP = {
-      "Спектральные стрелы": "textures/spectral_arrow.png",
-      "Фейерверки": "textures/firework_rocket.png",
       "Железный слиток": "textures/iron_ingot.png",
-      "Топ алм. шлем": "textures/diamond_helmet.png",
       "Эндер-перл": "textures/ender_pearl.png",
-      "Золотая морковь": "textures/golden_carrot.png",
-      "Чернит": "textures/ink_sac.png",
-      "Топ алм. ботинки": "textures/diamond_boots.png",
-      "Бутылка рейдов, 1 ур.": "textures/ominous_bottle.png",
-      "Бутылка рейдов, 2 ур.": "textures/ominous_bottle.png",
-      "Бутылка рейдов, 3 ур.": "textures/ominous_bottle.png",
-      "Бутылка рейдов, 4 ур.": "textures/ominous_bottle.png",
-      "Бутылка рейдов, 5 ур.": "textures/ominous_bottle.png",
-      "Кожа": "textures/leather.png",
-      "Топ алм. поножи": "textures/diamond_leggings.png",
-      "Починка": "textures/enchanted_book.png",
-      "Прочность 3": "textures/enchanted_book.png",
-      "Прочность III": "textures/enchanted_book.png",
-      "Эффективность 5": "textures/enchanted_book.png",
-      "Разящий клинок 3": "textures/enchanted_book.png",
-      "Защита 4": "textures/enchanted_book.png",
-      "Добыча 3": "textures/enchanted_book.png",
-      "Плотность 5": "textures/enchanted_book.png",
-      "Невесомость 4": "textures/enchanted_book.png",
-      "Острота 5": "textures/enchanted_book.png",
-      "Заговор огня 2": "textures/enchanted_book.png",
-      "Удача 3": "textures/enchanted_book.png",
-      "Скорость душ 3": "textures/enchanted_book.png",
-      "Подводник": "textures/enchanted_book.png",
-      "Подводное дыхание 3": "textures/enchanted_book.png",
-      "Топ алм. нагрудник": "textures/diamond_chestplate.png",
       "Тотем бессмертия": "textures/totem_of_undying.png",
       "Тростник": "textures/sugar_cane.png",
+      "Спектральные стрелы": "textures/spectral_arrow.png",
+      "Золотая морковь": "textures/golden_carrot.png",
       "Жареная свинина": "textures/cooked_porkchop.png",
-      "Серный куб": "textures/sulfur_cube_bucket.png",
-      "Зелье огнестойкости": "textures/potion_fire_resistance.png"
+      "Зелье огнестойкости": "textures/potion_fire_resistance.png",
+      "Фейерверки": "textures/firework_rocket.png"
     };
 
-    function getTextureSrc(item) {
-      if (typeof TEXTURE_MAP !== "undefined" && TEXTURE_MAP[item.n]) {
-        return TEXTURE_MAP[item.n];
+    const ICON_STYLE = {
+      "Ресурсы": { shape: "ingot", c1: "#9aa5b4", c2: "#4b5563" },
+      "Блоки": { shape: "block", c1: "#8b9bb4", c2: "#3f4c5e" },
+      "Еда и зелья": { shape: "potion", c1: "#ff8c24", c2: "#9c3d0c" },
+      "Еда": { shape: "ingot", c1: "#e08a6b", c2: "#8c432b" },
+      "Зачарования": { shape: "book", c1: "#4a7fd0", c2: "#7c4dff" },
+      "Броня": { shape: "armor", c1: "#4be3f2", c2: "#1b7a8a" },
+      "Прочее": { shape: "orb", c1: "#c99738", c2: "#6e4d14" }
+    };
+
+    function fallbackIconSvg(item) {
+      var st = ICON_STYLE[item.c] || { shape: "orb", c1: "#7a889e", c2: "#3d4654" };
+      var body = '<circle cx="8" cy="8" r="5" fill="' + st.c1 + '"/>';
+      if (st.shape === "block") {
+        body = '<rect x="2" y="2" width="12" height="12" fill="' + st.c1 + '"/><rect x="9" y="9" width="5" height="5" fill="' + st.c2 + '"/>';
+      } else if (st.shape === "ingot") {
+        body = '<polygon points="2,11 5,5 14,5 11,11" fill="' + st.c1 + '"/><rect x="3" y="11" width="8" height="2" fill="' + st.c2 + '"/>';
+      } else if (st.shape === "potion") {
+        body = '<rect x="6" y="2" width="4" height="3" fill="#dbeafe"/><circle cx="8" cy="10" r="4.5" fill="' + st.c1 + '"/>';
+      } else if (st.shape === "book") {
+        body = '<rect x="3" y="2" width="10" height="12" rx="1" fill="' + st.c1 + '"/><rect x="4" y="3" width="2" height="10" fill="' + st.c2 + '"/>';
+      } else if (st.shape === "armor") {
+        body = '<path d="M4 3h8v4l-1 6H5L4 7V3z" fill="' + st.c1 + '"/>';
       }
-      return "";
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">' + body + '</svg>';
     }
 
     function createThumb(item) {
       var wrap = document.createElement("div");
       wrap.className = "thumb";
-      wrap.style.background = item.bg || "#2b3342";
+      wrap.style.background = item.bg || "#252c38";
 
-      var src = getTextureSrc(item);
-      var fallback = document.createElement("span");
-      fallback.textContent = item.e || "📦";
-
-      if (!src) {
-        wrap.appendChild(fallback);
-        return wrap;
+      var candidates = [];
+      if (typeof TEXTURE_MAP !== "undefined" && TEXTURE_MAP[item.n]) {
+        candidates.push(TEXTURE_MAP[item.n]);
       }
+      candidates.push("textures/" + item.id + ".png");
 
       var img = document.createElement("img");
-      img.src = src;
       img.alt = item.n;
       img.loading = "lazy";
-      img.style.width = "100%";
-      img.style.height = "100%";
-      img.style.objectFit = "contain";
-      img.style.imageRendering = "pixelated";
+      var i = 0;
 
-      img.onerror = function () {
-        img.remove();
-        wrap.appendChild(fallback);
-      };
+      function next() {
+        if (i >= candidates.length) {
+          wrap.innerHTML = fallbackIconSvg(item);
+          return;
+        }
+        img.src = candidates[i++];
+      }
 
+      img.onerror = next;
       wrap.appendChild(img);
+      next();
       return wrap;
+    }
+
+    function renderItemCard(item, qty, onChangeQty) {
+      var card = document.createElement("div");
+      card.className = "card";
+
+      var thumb = createThumb(item);
+
+      var title = document.createElement("div");
+      title.className = "title";
+      title.textContent = item.n;
+
+      var meta = document.createElement("div");
+      meta.className = "meta";
+      meta.textContent = item.c + " · " + (item.d || "");
+
+      var price = document.createElement("div");
+      price.className = "price";
+      price.textContent = item.p + " " + (item.u || "ар");
+
+      var controls = document.createElement("div");
+      controls.className = "qty";
+
+      var minus = document.createElement("button");
+      minus.type = "button";
+      minus.textContent = "−";
+      minus.onclick = function () { onChangeQty(item.id, -1); };
+
+      var count = document.createElement("span");
+      count.textContent = String(qty || 0);
+
+      var plus = document.createElement("button");
+      plus.type = "button";
+      plus.textContent = "+";
+      plus.onclick = function () { onChangeQty(item.id, 1); };
+
+      controls.appendChild(minus);
+      controls.appendChild(count);
+      controls.appendChild(plus);
+
+      card.appendChild(thumb);
+      card.appendChild(title);
+      card.appendChild(meta);
+      card.appendChild(price);
+      card.appendChild(controls);
+
+      return card;
     }
 
     var cs = "rose", carts = { rose: {}, white: {} }, cart = carts.rose, cats = [], cur = "Все";
@@ -348,55 +394,11 @@
 
     function grid() {
       var box = $("grid");
+      if (!box) return;
       box.innerHTML = "";
-      var list = SH[cs].items.filter(function(x) { return cur == "Все" || x.c == cur; });
+      var list = SH[cs].items.filter(function(x) { return cur === "Все" || x.c === cur; });
       list.forEach(function(x) {
-        var card = document.createElement("div");
-        card.className = "card";
-
-        var thumb = createThumb(x);
-
-        var title = document.createElement("div");
-        title.textContent = x.n;
-        title.style.fontWeight = "600";
-
-        var meta = document.createElement("div");
-        meta.className = "meta";
-        meta.textContent = x.c + " · " + x.d;
-
-        var price = document.createElement("div");
-        price.className = "price";
-        price.textContent = x.p + " " + (x.u || "ар");
-
-        var qty = cart[x.id] || 0;
-        var controls = document.createElement("div");
-        controls.style.display = "flex";
-        controls.style.gap = "6px";
-        controls.style.alignItems = "center";
-
-        var minus = document.createElement("button");
-        minus.type = "button";
-        minus.textContent = "−";
-        minus.onclick = function() { addToCart(x.id, -1); };
-
-        var countEl = document.createElement("span");
-        countEl.textContent = String(qty);
-
-        var plus = document.createElement("button");
-        plus.type = "button";
-        plus.textContent = "+";
-        plus.onclick = function() { addToCart(x.id, 1); };
-
-        controls.appendChild(minus);
-        controls.appendChild(countEl);
-        controls.appendChild(plus);
-
-        card.appendChild(thumb);
-        card.appendChild(title);
-        card.appendChild(meta);
-        card.appendChild(price);
-        card.appendChild(controls);
-        box.appendChild(card);
+        box.appendChild(renderItemCard(x, cart[x.id] || 0, addToCart));
       });
     }
 
@@ -483,4 +485,3 @@
   </script>
 </body>
 </html>
-```[cite: 1]
